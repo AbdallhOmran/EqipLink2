@@ -1,0 +1,92 @@
+# Glossary
+
+## English
+
+- **API:** a set of messages that lets the website ask the server for data or an action.
+- **Agreement:** the rental terms that the owner and renter both confirm before payment.
+- **Authentication:** checking who a user is when they sign in.
+- **Baseline:** the approved report that records an item's condition before it is rented.
+- **Basis point:** one hundredth of one percent. 100 basis points equal 1%.
+- **Bcrypt:** a tool that turns a password into a protected value before it is saved.
+- **Claim:** the owner's request for money from the deposit when new damage is found.
+- **Claim window:** the limited time after return when the owner can raise a claim.
+- **Credit:** one side of a ledger entry. It records where money is received or held.
+- **Database:** an organized place to keep information after a program closes.
+- **Debit:** one side of a ledger entry. It records where money is spent or moved from.
+- **Deposit:** refundable money held while the renter has the equipment.
+- **Double-entry ledger:** a money record where every movement has equal debit and credit amounts.
+- **Escrow:** money held temporarily until the rental reaches the right step.
+- **Exposure limit:** the total declared equipment value a renter company is allowed to have in active rentals.
+- **Finding:** a condition or damage detail written in an inspection report.
+- **Holdback:** a small part of the inspection company's payment held until a release date.
+- **Inspection company:** the separate business that accepts and performs equipment inspections.
+- **Inspection margin:** the extra amount the platform adds to the inspection company's price.
+- **JSON:** a common text shape for sending groups of named values.
+- **JSONB:** PostgreSQL's saved form of JSON. This demo uses it to save one complete state snapshot.
+- **JWT:** a signed sign-in token the website sends with protected API requests.
+- **Ledger:** the list of recorded money movements.
+- **Mock payment:** a pretend payment that changes demo records but never sends real money.
+- **N/A:** “not applicable”; an inspector can choose this when a checklist item does not fit.
+- **Node.js:** the program that runs the JavaScript server.
+- **Notification:** a message saved for one account inside the demo.
+- **Piaster:** one hundredth of an Egyptian pound. EquipLink stores money as whole piasters.
+- **PostgreSQL:** a database program that saves information in tables.
+- **Protection plan:** an optional rental add-on that limits the renter's damage liability.
+- **React:** the JavaScript library used to build the website screens.
+- **Route:** one address on the API, such as `POST /api/rentals`.
+- **Schema:** the written design of database tables and the values they contain.
+- **Service:** a function group that contains business rules. The current demo still puts many of these rules in API routes.
+- **Statement:** a summary of approved inspection jobs and the amount due to an inspection company.
+- **State:** the current step or saved values for a rental, job, or equipment item.
+- **State machine:** a list of allowed steps and the actions that move something between them.
+- **Transaction:** one complete database change that succeeds or fails as a whole. The current routes do not use PostgreSQL transactions.
+- **Upload:** sending a photo file to the API so the report can show it.
+- **Vite:** the tool that starts the local website during development.
+- **Webhook:** an automatic message between two online systems. EquipLink does not use webhooks.
+- **Withdrawal:** when the renter removes a request before the owner accepts it.
+
+## مصري
+
+- **API:** مجموعة طلبات بتخلّي الموقع يطلب بيانات أو خطوة من السيرفر.
+- **Agreement / الاتفاق:** شروط التأجير اللي المالك والمستأجر بيأكدوها قبل الدفع.
+- **Authentication / التحقق:** التأكد من حساب المستخدم وقت الدخول.
+- **Baseline / الحالة الأساسية:** تقرير معتمد بيسجل حالة المعدة قبل التأجير.
+- **Basis point / نقطة أساس:** جزء من مية من الواحد في المية. ١٠٠ نقطة أساس تساوي ١٪.
+- **Bcrypt:** أداة بتحوّل كلمة السر لقيمة محمية قبل حفظها.
+- **Claim / المطالبة:** طلب المالك خصم مبلغ من التأمين لما يظهر تلف جديد.
+- **Claim window / وقت المطالبة:** المدة المحدودة اللي يقدر فيها المالك يقدم مطالبة بعد الإرجاع.
+- **Credit / دائن:** طرف في حركة الدفتر بيوضح الفلوس وصلت أو اتحجزت فين.
+- **Database / قاعدة البيانات:** مكان منظم لحفظ المعلومات بعد ما البرنامج يقفل.
+- **Debit / مدين:** طرف في حركة الدفتر بيوضح الفلوس خرجت منين أو اتحركت لفين.
+- **Deposit / التأمين:** مبلغ بيرجع للمستأجر بعد فترة التأجير.
+- **Double-entry ledger / دفتر مزدوج:** تسجيل للفلوس كل حركة فيه لها مدين ودائن بنفس القيمة.
+- **Escrow / مبلغ محجوز:** فلوس متخزنة مؤقتًا لحد ما التأجير يوصل للخطوة المناسبة.
+- **Exposure limit / حد التعرض:** أكبر قيمة معدات مسموح للمستأجر يكون مسؤول عنها في تأجيرات شغالة.
+- **Finding / ملاحظة الفحص:** وصف لحالة أو تلف المفتش يكتبه في التقرير.
+- **Holdback / مبلغ محجوز:** جزء صغير من مستحقات شركة الفحص بيتحجز لحد موعد تحريره.
+- **Inspection company / شركة الفحص:** شركة مستقلة بتستقبل طلبات فحص المعدات وبتنفذها.
+- **Inspection margin / هامش الفحص:** المبلغ الإضافي اللي المنصة بتحطه فوق سعر شركة الفحص.
+- **JSON:** شكل نص معروف لتبادل مجموعة قيم بأسماء.
+- **JSONB:** طريقة PostgreSQL لحفظ JSON. العرض بيستخدمها لحفظ نسخة كاملة من بياناته.
+- **JWT:** كود دخول موقّع الموقع بيبعته مع طلبات الـAPI المحمية.
+- **Ledger / دفتر الحركة:** قائمة حركات الفلوس اللي اتسجلت.
+- **Mock payment / دفع تجريبي:** دفع وهمي بيغيّر بيانات العرض بس ومبيبعتش فلوس حقيقية.
+- **N/A / لا ينطبق:** اختيار المفتش لما بند الفحص مش مناسب للمعدة.
+- **Node.js:** البرنامج اللي بيشغّل سيرفر JavaScript.
+- **Notification / إشعار:** رسالة محفوظة لحساب واحد جوه العرض.
+- **Piaster / قرش:** جزء من مية من الجنيه. EquipLink بيحفظ الفلوس كقروش صحيحة.
+- **PostgreSQL:** برنامج قاعدة بيانات بيحفظ المعلومات في جداول.
+- **Protection plan / خطة الحماية:** إضافة اختيارية للتأجير بتقلل مسؤولية المستأجر عن التلف.
+- **React:** مكتبة JavaScript المستخدمة لبناء شاشات الموقع.
+- **Route / مسار:** عنوان في الـAPI، زي `POST /api/rentals`.
+- **Schema / تصميم الجداول:** وصف جداول قاعدة البيانات والقيم اللي فيها.
+- **Service / خدمة:** مجموعة دوال فيها قواعد الشغل. في العرض الحالي فيه قواعد كتير لسه موجودة جوه مسارات API.
+- **Statement / كشف مستحقات:** ملخص لمهام الفحص المعتمدة والمبلغ المطلوب لشركة الفحص.
+- **State / الحالة:** الخطوة الحالية أو القيم المحفوظة لتأجير أو مهمة أو معدة.
+- **State machine / آلة الحالات:** قائمة الخطوات المسموحة والتصرفات اللي تنقل الشيء من خطوة للتانية.
+- **Transaction / معاملة قاعدة بيانات:** مجموعة تغييرات لازم كلها تنجح أو كلها تفشل. مسارات العرض الحالية مش بتستخدم معاملات PostgreSQL.
+- **Upload / رفع ملف:** إرسال صورة للسيرفر عشان تظهر في تقرير الفحص.
+- **Vite:** الأداة اللي بتشغل الموقع محليًا وقت التطوير.
+- **Webhook:** رسالة تلقائية بين خدمتين على الإنترنت. EquipLink مش بيستخدمها.
+- **Withdrawal / سحب الطلب:** لما المستأجر يسحب طلب التأجير قبل ما المالك يوافق عليه.
+

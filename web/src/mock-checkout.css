@@ -1,0 +1,25 @@
+.testCheckout{min-height:100vh;padding:30px 22px 18px;background:radial-gradient(ellipse at 50% 0%,#282345 0,transparent 42rem),var(--bg);display:flex;align-items:center;flex-direction:column;color:var(--text)}
+.testCheckoutHeader{width:min(100%,1040px);display:flex;align-items:center;justify-content:space-between;margin:0 auto 58px}
+.testCheckoutBrand{display:flex;align-items:center;gap:11px;color:var(--text);font-size:18px;font-weight:800;text-decoration:none;letter-spacing:-.5px}
+.testCheckoutBrand .brandMark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:#11131f;font-size:20px;font-weight:900}
+.testOnlyBadge{border:1px solid #ffcc6766;border-radius:999px;background:#ffcc6715;color:#ffd27e;padding:8px 12px;font-size:10px;font-weight:800;letter-spacing:1.1px}
+.testCheckoutCard{width:min(100%,560px);margin:auto;padding:34px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(150deg,var(--surface),var(--surface2));box-shadow:0 30px 90px #0005}
+.testCheckoutIntro .eyebrow{color:var(--lime)}
+.testCheckoutIntro h1{font-size:35px;line-height:1.1;letter-spacing:-1.2px;margin:13px 0}
+.testCheckoutIntro p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 25px}
+.testAmount{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:25px}
+.testAmount>span{color:var(--muted);font-size:12px;align-self:end}.testAmount strong{font-size:23px;font-variant-numeric:tabular-nums}.testAmount small{grid-column:1/-1;color:var(--soft);font-size:10px;overflow-wrap:anywhere}
+.testStepTitle{font-size:13px;font-weight:750;margin-bottom:12px}
+.testMethods{display:grid;gap:9px}
+.testMethod{display:flex;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid var(--border);border-radius:13px;background:transparent;color:var(--text);cursor:pointer}
+.testMethod.selected{border-color:var(--lime);background:color-mix(in srgb,var(--lime) 9%,transparent)}
+.testMethod i{width:19px;height:19px;border:1px solid var(--soft);border-radius:50%;font-style:normal;display:grid;place-items:center;font-size:11px;color:var(--lime)}
+.testMethod.selected i{border-color:var(--lime)}
+.testMethod span,.testMethod b,.testMethod small{display:block}.testMethod b{font-size:12px}.testMethod small{font-size:10px;color:var(--muted);margin-top:4px}
+.testContinue{width:100%;margin-top:17px}
+.testReview{display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:13px}.testReview span{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.testReview b{color:var(--text)}
+.testSimulatorNotice{display:grid;gap:6px;margin:15px 0;padding:13px 14px;border:1px solid #ffcc6755;border-radius:12px;background:#ffcc6710}.testSimulatorNotice b{font-size:11px;color:#ffd27e}.testSimulatorNotice span{font-size:10px;line-height:1.6;color:var(--muted)}
+.testResultActions{display:grid;gap:9px;margin-top:15px}.testResultActions button{width:100%}.testBack{display:block;margin:15px auto 0}.testExit{display:block;margin:22px auto 0;font-size:11px}.testCheckoutFooter{margin:24px auto 0;color:var(--soft);font-size:10px;text-align:center}.mockLoading{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.mockModeNotice{color:#ffd27e;border-color:#ffcc6755;background:#ffcc6710}
+:root[dir="rtl"] .testMethod{text-align:right}
+@media(max-width:600px){.testCheckout{padding:20px 14px}.testCheckoutHeader{margin-bottom:25px}.testCheckoutCard{padding:24px 18px;border-radius:18px}.testCheckoutIntro h1{font-size:29px}.testAmount strong{font-size:20px}}

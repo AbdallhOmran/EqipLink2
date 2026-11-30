@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+**/.env
+**/.env.*
+!**/.env.example
+api/.env
+api/supabase-ca.crt
+api/uploads/*
+!api/uploads/.gitkeep
+
+!api/uploads/README.md
