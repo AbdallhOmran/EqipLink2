@@ -24,6 +24,7 @@ if(process.env.NODE_ENV==='production'){
   if(process.env.PAYMOB_MODE!=='live')throw new Error('PAYMOB_MODE=live is required for production.');
 }
 await initializeDatabase();
+await updateCurrentState(()=>sweepDemo());
 const app=createApp();
 app.listen(port, () => console.log(`EquipLink API listening on http://localhost:${port}`));
 cron.schedule('* * * * *',async()=>{try{await updateCurrentState(()=>sweepDemo());}catch(error){console.error('Demo sweep failed:',error.message);}});
