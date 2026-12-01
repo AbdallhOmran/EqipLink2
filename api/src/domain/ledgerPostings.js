@@ -7,7 +7,7 @@ export function returnReserve(renterShare, ownerShare) { return [entry('ESCROW',
 export function inspectionEarned(price, total) { return [entry('INSPECTION_POOL','debit',price), entry('INSPECTION_POOL','debit',total-price), entry('PAYABLE_INSPECTION_CO','credit',price), entry('PLATFORM_REVENUE','credit',total-price)]; }
 export function rentalSettled(amount, ownerAmount, platformAmount) { return [entry('ESCROW','debit',amount), entry('OWNER_WALLET','credit',ownerAmount), entry('PLATFORM_REVENUE','credit',platformAmount)]; }
 export function ownerShareRecovered(amount) { return [entry('OWNER_WALLET','debit',amount), entry('RECEIVABLE_OWNER','credit',amount)]; }
-export function depositReleased(deposit, deduction) { return [entry('ESCROW','debit',deposit), entry('CUSTOMER_REFUND_PAYABLE','credit',deposit-deduction), entry('OWNER_WALLET','credit',deduction)]; }
+export function depositReleased(deposit, deduction, earlyReturnRefund=0) { return [entry('ESCROW','debit',deposit+earlyReturnRefund), entry('CUSTOMER_REFUND_PAYABLE','credit',deposit-deduction+earlyReturnRefund), entry('OWNER_WALLET','credit',deduction)]; }
 export function ownerPaidOut(amount) { return [entry('OWNER_WALLET','debit',amount), entry('CASH_OUT','credit',amount)]; }
 export function customerRefundPaid(amount) { return [entry('CUSTOMER_REFUND_PAYABLE','debit',amount), entry('CASH_OUT','credit',amount)]; }
 export function reverseReturnReserve(renterShare, ownerShare) { return [entry('INSPECTION_POOL','debit',renterShare+ownerShare),entry('ESCROW','credit',renterShare),entry('RECEIVABLE_OWNER','credit',ownerShare)]; }
