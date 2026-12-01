@@ -19,8 +19,9 @@ Use the account switcher in the top bar. Keep the API terminal open during the c
    - Category: `construction`
    - City: `Cairo`
    - Year: `2024`
-   - Meter hours: `400`
-   - Serial number: a unique value such as `MY-EXCAVATOR-001`
+   - Meter hours: `400` from the machine’s hour meter; use `0` if it has none
+   - Manufacturer serial: optional, copied from the equipment plate
+   - Equipment ID: generated automatically by EquipLink
    - Declared value: `600000`
    - Daily rate: `3100`
    - Description: `Practically maintained excavator`

@@ -55,6 +55,17 @@ export async function persistCurrentState(){
   finally{client.release();}
 }
 
+// Refreshes the latest database state before scheduled in-memory changes, so an older server snapshot cannot restore removed records.
+export async function updateCurrentState(update){
+  const previous=requestQueue;let unlock;requestQueue=new Promise(resolve=>{unlock=resolve;});await previous;
+  let client;
+  try{
+    if(!pool){await update();return;}
+    client=await pool.connect();await client.query('BEGIN');await client.query('SET CONSTRAINTS ALL DEFERRED');await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[stateId]);await loadNormalized(client);await update();await saveNormalized(client,store);await client.query('COMMIT');
+  }catch(error){if(client)await client.query('ROLLBACK').catch(()=>{});throw error;}
+  finally{client?.release();unlock();}
+}
+
 // Locks the snapshot across processes, hydrates before each request, and commits successful writes atomically.
 export function attachStatePersistence(app){
   if(!pool)return;
@@ -102,8 +113,10 @@ export function attachStatePersistence(app){
 }
 
 async function loadNormalized(client){
-  const rows={};
-  for(const table of payloadTables){const result=await client.query(`SELECT payload FROM ${table} ORDER BY position,id`);rows[table]=result.rows.map(row=>row.payload);}
+  const rows=Object.fromEntries(payloadTables.map(table=>[table,[]]));
+  const payloadQuery=payloadTables.map(table=>`SELECT '${table}' AS table_name,payload,position,id FROM ${table}`).join(' UNION ALL ');
+  const payloadResult=await client.query(`${payloadQuery} ORDER BY table_name,position,id`);
+  for(const row of payloadResult.rows)rows[row.table_name].push(row.payload);
   const meta=await client.query('SELECT offset_ms,next_id FROM equiplink_store_meta WHERE id=$1',[stateId]);
   const base=createStore({seedDemo:false});
   base.companies=rows.companies;base.inspectionCompanies=rows.inspection_companies;base.users=rows.users;base.equipment=rows.equipment;base.rentals=rows.rentals;base.offers=rows.offers;base.payments=rows.payments;base.authTokens=rows.auth_tokens;base.claims=rows.claims;base.statements=rows.statements;base.jobs=rows.inspection_jobs;base.ledgerTransactions=rows.ledger_transactions;base.events=rows.rental_events;base.notifications=rows.notifications;

@@ -2,7 +2,7 @@
 import 'dotenv/config';
 import { createApp, sweepDemo } from './app.js';
 import cron from 'node-cron';
-import { initializeDatabase, persistCurrentState } from './db/stateStore.js';
+import { initializeDatabase, updateCurrentState } from './db/stateStore.js';
 
 // Starts listening on the configured local port.
 const port = Number(process.env.PORT || 4000);
@@ -26,4 +26,4 @@ if(process.env.NODE_ENV==='production'){
 await initializeDatabase();
 const app=createApp();
 app.listen(port, () => console.log(`EquipLink API listening on http://localhost:${port}`));
-cron.schedule('* * * * *',async()=>{try{sweepDemo();await persistCurrentState();}catch(error){console.error('Demo sweep failed:',error.message);}});
+cron.schedule('* * * * *',async()=>{try{await updateCurrentState(()=>sweepDemo());}catch(error){console.error('Demo sweep failed:',error.message);}});

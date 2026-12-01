@@ -53,7 +53,6 @@ export const config={
   demoRenterExposurePiasters:500000000, // EGP 5,000,000 for the seeded renter.
   certificationPricePiasters:200000, // Placeholder price: EGP 2,000.
   returnPricePiasters:120000, // Placeholder price: EGP 1,200.
-  minimumDeclaredValueMultiplier:100, // Declared value must be 100 times the return inspection price.
   liabilityBands:[
     {maxDeclaredValuePiasters:20000000,capPiasters:1000000}, // Up to EGP 200,000: EGP 10,000 cap.
     {maxDeclaredValuePiasters:100000000,capPiasters:2500000}, // Up to EGP 1,000,000: EGP 25,000 cap.
