@@ -2,7 +2,7 @@
 import bcrypt from 'bcryptjs';
 import { config } from '../config.js';
 
-export function createStore({seedDemo=process.env.NODE_ENV!=='production'}={}) {
+export function createStore({seedDemo=process.env.NODE_ENV!=='production'&&String(process.env.SEED_DEMO_DATA||'true').toLowerCase()!=='false'}={}) {
   const companies = seedDemo ? [
     { id:'co-renter', name:'Delta Build Co.', type:'renter', status:'approved', exposureLimit:config.demoRenterExposurePiasters },
     { id:'co-owner', name:'Nile Heavy Equipment', type:'owner', status:'approved', exposureLimit:config.defaultExposurePiasters },
@@ -16,12 +16,16 @@ export function createStore({seedDemo=process.env.NODE_ENV!=='production'}={}) {
     { id:'u-inspection', name:'Hany Fawzy', email:'inspection@demo.com', password:'demo1234', role:'inspection_admin', inspectionCompanyId:'inspect-co' },
     { id:'u-inspector1', name:'Omar Hassan', email:'inspector1@demo.com', password:'demo1234', role:'inspector', inspectionCompanyId:'inspect-co' },
     { id:'u-inspector2', name:'Salma Adel', email:'inspector2@demo.com', password:'demo1234', role:'inspector', inspectionCompanyId:'inspect-co' },
-    { id:'u-admin', name:'Platform Admin', email:'admin@demo.com', password:'demo1234', role:'admin' }
+    { id:'u-admin', name:'Platform Admin', email:'admin@demo.com', password:'demo1234', role:'admin', isRootAdmin:true, adminPermissions:['*'] }
   ] : [];
   for(const user of users){user.passwordHash=bcrypt.hashSync(user.password,config.bcryptRounds);delete user.password;}
   const adminEmail=String(process.env.INITIAL_ADMIN_EMAIL||'').trim().toLowerCase();
   const adminPassword=String(process.env.INITIAL_ADMIN_PASSWORD||'');
-  if(!seedDemo&&adminEmail&&adminPassword){users.push({id:'u-admin',name:String(process.env.INITIAL_ADMIN_NAME||'Platform Administrator').trim(),email:adminEmail,passwordHash:bcrypt.hashSync(adminPassword,config.bcryptRounds),role:'admin'});}
+  if(adminEmail&&adminPassword){
+    const seededAdmin=users.findIndex(user=>user.role==='admin');
+    if(seededAdmin>=0)users.splice(seededAdmin,1);
+    users.push({id:'u-admin',name:String(process.env.INITIAL_ADMIN_NAME||'Platform Administrator').trim(),email:adminEmail,passwordHash:bcrypt.hashSync(adminPassword,config.bcryptRounds),role:'admin',isActive:true,emailVerified:true,isRootAdmin:true,adminPermissions:['*']});
+  }
   const equipment = seedDemo ? [
     ['eq-excavator','Excavator CAT 320','construction','Cairo',60000000,320000,'co-owner'],
     ['eq-crane','Tower Crane 8T','construction','Cairo',240000000,950000,'co-owner'],

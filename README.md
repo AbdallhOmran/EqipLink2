@@ -54,7 +54,7 @@ Open http://localhost:5173. Users can create a company account or sign in with t
 
 ### Demo accounts
 
-All seeded demo accounts use password `demo1234`.
+The demo accounts below are available only when `SEED_DEMO_DATA=true`. Set it to `false` for a clean local workspace; the example environment uses `false`.
 
 | Email | Role | Company |
 |---|---|---|
@@ -66,7 +66,7 @@ All seeded demo accounts use password `demo1234`.
 | inspector2@demo.com | Inspector, Salma Adel | Cairo Inspect Partners |
 | admin@demo.com | Platform admin | EquipLink |
 
-Development fixture accounts are only for local exploration. Production accounts are created through registration or by an administrator; the account switcher is not shown.
+Development fixture accounts are only for local exploration. Production accounts are created through registration or by an administrator; the account switcher is not shown. The platform administrator is bootstrapped from `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` and can create staff administrators with selected permissions.
 
 ### Provider connections and production setup
 
@@ -159,7 +159,7 @@ npm run dev
 
 ### حسابات العرض
 
-كلمة سر كل الحسابات الموجودة من البداية هي `demo1234`.
+حسابات التجربة المذكورة هنا لا تُضاف إلا عند ضبط `SEED_DEMO_DATA=true`. القيمة الافتراضية في ملف المثال `false` حتى تبدأ ببيانات نظيفة. مدير المنصة يُجهز من `INITIAL_ADMIN_EMAIL` و`INITIAL_ADMIN_PASSWORD`، ومن لوحته ينشئ حسابات الموظفين ويحدد صلاحياتها.
 
 | البريد الإلكتروني | الدور | الشركة |
 |---|---|---|
