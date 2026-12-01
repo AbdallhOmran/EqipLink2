@@ -21,7 +21,7 @@ export const config={
   ownerCommissionBps:800, // 8% of rent plus protection.
   renterServiceFeeBps:400, // 4% of rent.
   protectionFeeBps:1500, // 15% of rent; enabled by default.
-  renterLiabilityBps:1000, // 10% of repair cost with the protection plan.
+  renterLiabilityBps:10000, // Approved repair damage is fully chargeable, subject to the declared-value cap.
   depositDays:2, // The deposit equals two daily rental rates.
   inspectionMarginBps:1500, // 15% added on top of the inspection price.
   returnInspectionOwnerShareOddPiaster:true, // The owner pays the extra piaster when a split is odd.
@@ -34,7 +34,7 @@ export const config={
   maxOffersPerSide:5,
   agreementWindowMs:24*hourMs,
   paymentWindowMs:24*hourMs,
-  minimumLeadTimeMs:24*hourMs,
+  minimumLeadTimeMs:72*hourMs,
   claimWindowMs:72*hourMs,
   claimHardStopMs:5*dayMs,
   claimResponseMs:72*hourMs,

@@ -3,7 +3,8 @@
 import { config } from '../config.js';
 import { bps } from './pricing.js';
 
-// Applies the protection-plan percentage and the cap for declared value.
+// Approved damage is charged in full with a protection plan, subject to the
+// declared-value cap. Without a plan, the full repair amount is chargeable.
 export function calculateLiability(repairCost, declaredValue, protectionPlan) {
   if (!protectionPlan) return repairCost;
   let cap = config.liabilityBands[config.liabilityBands.length - 1].capPiasters;

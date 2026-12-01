@@ -9,6 +9,7 @@ export function rentalSettled(amount, ownerAmount, platformAmount) { return [ent
 export function ownerShareRecovered(amount) { return [entry('OWNER_WALLET','debit',amount), entry('RECEIVABLE_OWNER','credit',amount)]; }
 export function depositReleased(deposit, deduction) { return [entry('ESCROW','debit',deposit), entry('CUSTOMER_REFUND_PAYABLE','credit',deposit-deduction), entry('OWNER_WALLET','credit',deduction)]; }
 export function ownerPaidOut(amount) { return [entry('OWNER_WALLET','debit',amount), entry('CASH_OUT','credit',amount)]; }
+export function customerRefundPaid(amount) { return [entry('CUSTOMER_REFUND_PAYABLE','debit',amount), entry('CASH_OUT','credit',amount)]; }
 export function reverseReturnReserve(renterShare, ownerShare) { return [entry('INSPECTION_POOL','debit',renterShare+ownerShare),entry('ESCROW','credit',renterShare),entry('RECEIVABLE_OWNER','credit',ownerShare)]; }
 export function rentalCancelled(escrowAmount, renterRefund, ownerAmount, platformAmount) { return [entry('ESCROW','debit',escrowAmount),entry('CUSTOMER_REFUND_PAYABLE','credit',renterRefund),entry('OWNER_WALLET','credit',ownerAmount),entry('PLATFORM_REVENUE','credit',platformAmount)]; }
 

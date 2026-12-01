@@ -18,8 +18,7 @@
 .testMethod span,.testMethod b,.testMethod small{display:block}.testMethod b{font-size:12px}.testMethod small{font-size:10px;color:var(--muted);margin-top:4px}
 .testContinue{width:100%;margin-top:17px}
 .testReview{display:grid;gap:12px;padding:16px;border:1px solid var(--border);border-radius:13px}.testReview span{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}.testReview b{color:var(--text)}
-.testSimulatorNotice{display:grid;gap:6px;margin:15px 0;padding:13px 14px;border:1px solid #ffcc6755;border-radius:12px;background:#ffcc6710}.testSimulatorNotice b{font-size:11px;color:#ffd27e}.testSimulatorNotice span{font-size:10px;line-height:1.6;color:var(--muted)}
+.testPaymentFields{display:grid;gap:13px;margin-top:18px}.testPaymentFields label{display:grid;gap:7px;color:var(--muted);font-size:11px}.testPaymentFields input{width:100%;min-height:44px;border:1px solid var(--border);border-radius:11px;background:var(--bg);color:var(--text);padding:0 12px;font:inherit}.testPaymentFields input:focus{outline:2px solid var(--lime);outline-offset:1px}.testPaymentFieldRow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .testResultActions{display:grid;gap:9px;margin-top:15px}.testResultActions button{width:100%}.testBack{display:block;margin:15px auto 0}.testExit{display:block;margin:22px auto 0;font-size:11px}.testCheckoutFooter{margin:24px auto 0;color:var(--soft);font-size:10px;text-align:center}.mockLoading{padding:28px;text-align:center;color:var(--muted);font-size:12px}
-.mockModeNotice{color:#ffd27e;border-color:#ffcc6755;background:#ffcc6710}
 :root[dir="rtl"] .testMethod{text-align:right}
 @media(max-width:600px){.testCheckout{padding:20px 14px}.testCheckoutHeader{margin-bottom:25px}.testCheckoutCard{padding:24px 18px;border-radius:18px}.testCheckoutIntro h1{font-size:29px}.testAmount strong{font-size:20px}}
