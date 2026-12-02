@@ -43,7 +43,7 @@ The current route code does not call a separate `rentalService.js`, and it does 
 ### Five small practice exercises
 
 1. Change `ownerCommissionBps` in `api/src/config.js` to 1,000. Run the pricing tests. Update the golden expected commission and payout after you understand why they changed.
-2. Change the default protection plan fee from 15% to 12%. Run `npm test` from `api` and compare the quote amounts.
+2. Change the inspection markup and compare the certification and return-inspection totals.
 3. Add one checklist item to `inspectionChecklist`. Update the inspection form and its API test so every item must be answered.
 4. Add a new status chip color in `web/src/workspace.css`, then use it for one status in the `Status` component.
 5. Add one English label and its Egyptian Arabic wording to `web/src/i18n.js`. Toggle the website to Arabic and confirm that the page direction moves right to left.
@@ -91,7 +91,7 @@ The current route code does not call a separate `rentalService.js`, and it does 
 ### خمس تجارب صغيرة
 
 1. غيّر `ownerCommissionBps` في `api/src/config.js` لـ١٠٠٠. شغّل اختبارات السعر. حدّث العمولة ومستحق المالك بعد ما تفهم سبب الفرق.
-2. غيّر رسوم الحماية من ١٥٪ لـ١٢٪. شغّل `npm test` من مجلد `api` وقارن الأسعار.
+2. غيّر زيادة الفحص وقارن إجمالي سعر فحص الشهادة وفحص الإرجاع.
 3. زوّد بند في `inspectionChecklist`. عدّل نموذج التفتيش واختبار الـAPI عشان لازم كل البنود تتجاوب.
 4. ضيف لون لحالة جديدة في `web/src/workspace.css`، وبعدها استخدمه في `Status`.
 5. ضيف عبارة إنجليزي وترجمتها المصري في `web/src/i18n.js`. بدّل الموقع للعربي واتأكد إن الصفحة بقت من اليمين لليسار.

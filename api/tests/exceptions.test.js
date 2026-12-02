@@ -28,11 +28,11 @@ test('demo timers and inspection rework update the expected states',async()=>{
     const recertified=await call(`/equipment/${created.equipment.id}/recertify`,{token:owner,method:'POST',body:{}});
     assert.equal(recertified.paidCertificationPiasters,230000);
     const future=(hours)=>new Date(Date.now()+hours*3600000).toISOString();
-    const request=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:'eq-generator',startDate:future(96),endDate:future(120),protectionPlan:true}});
+    const request=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:'eq-generator',startDate:future(96),endDate:future(120)}});
     await call('/dev/advance-time',{token:admin,method:'POST',body:{hours:49}});
     const expiredRequest=(await call(`/rentals/${request.rental.id}`,{token:renter})).rental;
     assert.equal(expiredRequest.status,'expired');
-    const nextRequest=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:'eq-forklift',startDate:future(96),endDate:future(120),protectionPlan:true}});
+    const nextRequest=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:'eq-forklift',startDate:future(96),endDate:future(120)}});
     const rentalId=nextRequest.rental.id;
     await act(rentalId,owner,'accept');await act(rentalId,owner,'confirm_agreement');await act(rentalId,renter,'confirm_agreement');
     await call('/dev/advance-time',{token:admin,method:'POST',body:{hours:25}});

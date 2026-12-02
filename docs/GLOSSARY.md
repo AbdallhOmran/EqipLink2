@@ -31,7 +31,6 @@
 - **Notification:** a message saved for one account inside the demo.
 - **Piaster:** one hundredth of an Egyptian pound. EquipLink stores money as whole piasters.
 - **PostgreSQL:** a database program that saves information in tables.
-- **Protection plan:** an optional rental add-on that limits the renter's damage liability.
 - **React:** the JavaScript library used to build the website screens.
 - **Route:** one address on the API, such as `POST /api/rentals`.
 - **Schema:** the written design of database tables and the values they contain.
@@ -76,7 +75,6 @@
 - **Notification / إشعار:** رسالة محفوظة لحساب واحد جوه العرض.
 - **Piaster / قرش:** جزء من مية من الجنيه. EquipLink بيحفظ الفلوس كقروش صحيحة.
 - **PostgreSQL:** برنامج قاعدة بيانات بيحفظ المعلومات في جداول.
-- **Protection plan / خطة الحماية:** إضافة اختيارية للتأجير بتقلل مسؤولية المستأجر عن التلف.
 - **React:** مكتبة JavaScript المستخدمة لبناء شاشات الموقع.
 - **Route / مسار:** عنوان في الـAPI، زي `POST /api/rentals`.
 - **Schema / تصميم الجداول:** وصف جداول قاعدة البيانات والقيم اللي فيها.

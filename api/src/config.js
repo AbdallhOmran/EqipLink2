@@ -18,10 +18,9 @@ export const config={
   claimWindowExtensionMs:dayMs,
   demoBaselineAgeDays:12,
 
-  ownerCommissionBps:800, // 8% of rent plus protection.
+  ownerCommissionBps:800, // 8% of rent.
   renterServiceFeeBps:400, // 4% of rent.
-  protectionFeeBps:1500, // 15% of rent; enabled by default.
-  renterLiabilityBps:10000, // Approved repair damage is fully chargeable, subject to the declared-value cap.
+  renterLiabilityBps:10000, // Approved repair damage is charged subject to the declared-value cap.
   depositDays:2, // The deposit equals two daily rental rates.
   inspectionMarginBps:1500, // 15% added on top of the inspection price.
   returnInspectionOwnerShareOddPiaster:true, // The owner pays the extra piaster when a split is odd.

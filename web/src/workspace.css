@@ -49,8 +49,8 @@
 @media(max-width:650px){.checklistGrid{grid-template-columns:1fr}:root[dir="rtl"] .rail{border:1px solid #ffffff20}}
 .moneyBreakdown{padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);margin:12px 0}
 .moneyBar{display:flex;height:11px;border-radius:20px;overflow:hidden;background:var(--surface2)}
-.moneyBar .rent{background:var(--violet)}.moneyBar .service{background:var(--cyan)}.moneyBar .protection{background:var(--mint)}.moneyBar .inspection{background:#ff7a59}
-.moneyLegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.moneyLegend span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px}.moneyLegend i{width:7px;height:7px;border-radius:50%;background:var(--violet)}.moneyLegend i.service{background:var(--cyan)}.moneyLegend i.protection{background:var(--mint)}.moneyLegend i.inspection{background:#ff7a59}
+.moneyBar .rent{background:var(--violet)}.moneyBar .service{background:var(--cyan)}.moneyBar .inspection{background:#ff7a59}
+.moneyLegend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.moneyLegend span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:9px}.moneyLegend i{width:7px;height:7px;border-radius:50%;background:var(--violet)}.moneyLegend i.service{background:var(--cyan)}.moneyLegend i.inspection{background:#ff7a59}
 .reportEvidence{padding:12px 15px;border:1px solid var(--border);border-radius:14px;margin:12px 0}.reportEvidence h4{margin:0 0 7px;font-size:12px}.reportEvidence p{color:var(--muted);font-size:10px}
 .notificationButton{position:relative}.notificationButton i{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;display:grid;place-items:center;padding:0 4px;border-radius:10px;background:var(--lime);color:#10140a;font-style:normal;font-size:9px;font-weight:700}
 .companyRow input{max-width:230px;min-height:36px;padding:8px;font-size:10px}.resetButton{margin-top:22px}
@@ -71,3 +71,14 @@
 .actionInlineError,.actionInlineSuccess{flex-basis:100%;padding:.7rem .9rem;border-radius:10px;font-size:.85rem;line-height:1.5}.actionInlineError{border:1px solid #ff617766;background:#ff617714;color:#ff8299}.actionInlineSuccess{border:1px solid #24d5a355;background:#21caa315;color:#35e9b1}
 .actionFeedback{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:calc(100vw - 24px);padding:.75rem .95rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:0 12px 32px #0008;font-size:.86rem;line-height:1.45}.actionFeedback button{flex:none;border:0;background:transparent;color:inherit;font-size:1.15rem}.actionFeedback.success{border-color:#24d5a366;color:#35e9b1}.actionFeedback.error{border-color:#ff617788;color:#ff8299}.assignmentState{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:.65rem .8rem;border:1px solid #24d5a355;border-radius:10px;background:#21caa315;color:#35e9b1;font-size:.85rem}
 @media(max-width:650px){.ownerEquipmentCard{padding:14px;gap:12px}.ownerEquipmentMain{grid-template-columns:64px minmax(0,1fr);gap:11px}.ownerEquipmentVisual{width:64px;height:64px}.ownerEquipmentTitle h2{font-size:16px}.ownerEquipmentControls{align-items:stretch}.ownerEquipmentControls>.secondaryButton{flex:1 1 100%;width:100%}.ownerPricingEditor[open] .pricingEditorForm{grid-template-columns:minmax(0,1fr)}.ownerPricingEditor[open] .pricingEditorForm button{width:100%}.equipmentPageActions{width:100%;display:grid;grid-template-columns:1fr 1fr}.equipmentPageActions button{width:100%;font-size:10px;padding:10px 8px}}
+
+/* Wallet forms use a dedicated two-column layout so labels and controls never collide. */
+.walletForms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch;margin:0 0 34px}
+.walletForm{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-width:0;margin:0;padding:24px}
+.walletForm h2{margin:0;font-size:23px}
+.walletForm p{min-height:42px;margin:0 0 2px}
+.walletForm label{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;min-width:0;color:var(--muted);font-size:12px;line-height:1.5}
+.walletForm input{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;}
+.walletForm>button{align-self:flex-start;min-height:44px;margin-top:2px}
+.walletForm>.actionInlineError,.walletForm>.actionInlineSuccess{flex-basis:auto;width:100%;box-sizing:border-box}
+@media(max-width:800px){.walletForms{grid-template-columns:minmax(0,1fr)}}

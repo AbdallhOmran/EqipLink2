@@ -134,17 +134,17 @@ stateDiagram-v2
 
 ### Money example
 
-The golden example uses an agreed rate of EGP 3,100 per day for 14 days, a protection plan, and a return inspection price of EGP 1,200.
+The golden example uses an agreed rate of EGP 3,100 per day for 14 days and a return inspection price of EGP 1,200. The rental has no protection add-on.
 
 ~~~mermaid
 flowchart LR
-  R[Renter pays EGP 58,536] --> E[Mock escrow]
-  E --> O[Owner payout EGP 46,427.20]
-  E --> D[Deposit refund EGP 5,000]
+  R[Renter pays EGP 52,026] --> E[Mock escrow]
+  E --> O[Owner payout EGP 45,438]
+  E --> D[Deposit refund EGP 0]
   E --> I[Return inspection reserve EGP 1,380]
   I --> P[Inspection company earns EGP 1,200]
   I --> M[Platform inspection margin EGP 180]
-  R --> F[Platform rental revenue EGP 5,908.80]
+  R --> F[Platform rental revenue EGP 5,388]
   C[Owner certification payment EGP 2,300] --> CI[Inspection company earns EGP 2,000]
   C --> CM[Platform certification margin EGP 300]
   CI --> S[Statement gross EGP 3,200]
@@ -156,21 +156,20 @@ flowchart LR
 |---|---:|
 | Rent, 14 × 3,100 | 43,400 |
 | Service fee, 4% | 1,736 |
-| Protection fee, 15% | 6,510 |
 | Renter return-inspection share | 690 |
-| Due now | 52,336 |
+| Due now | 45,826 |
 | Deposit | 6,200 |
-| Total renter payment | 58,536 |
+| Total renter payment | 52,026 |
 | Repair claim | 12,000 |
-| Renter liability with plan | 1,200 |
-| Deposit refund | 5,000 |
-| Owner payout | 46,427.20 |
-| Rental platform revenue | 5,908.80 |
+| Amount applied from deposit | 6,200 |
+| Deposit refund | 0 |
+| Owner payout | 45,438 |
+| Rental platform revenue | 5,388 |
 | Inspection company earned before holdback | 3,200 |
 | Statement holdback | 160 |
 | Statement net payment | 3,040 |
 
-The renter's rental platform fee is EGP 5,908.80: the EGP 1,736 service fee, EGP 3,992.80 owner commission, and EGP 180 return-inspection margin. Certification adds another EGP 300 platform margin.
+The renter's rental platform revenue is EGP 5,388: the EGP 1,736 service fee, EGP 3,472 owner commission, and EGP 180 return-inspection margin. Certification adds another EGP 300 platform margin.
 
 ### Timers
 
@@ -229,27 +228,26 @@ The API runs in memory by default. If PostgreSQL is configured, the current demo
 
 ### مثال الفلوس
 
-المثال بيستخدم سعر ٣,١٠٠ جنيه في اليوم لمدة ١٤ يوم، وخطة حماية، وفحص رجوع سعره ١,٢٠٠ جنيه.
+المثال بيستخدم سعر ٣,١٠٠ جنيه في اليوم لمدة ١٤ يوم، وفحص رجوع سعره ١,٢٠٠ جنيه، من غير رسوم حماية.
 
 | الرقم اللي تراجعه | المبلغ بالجنيه |
 |---|---:|
 | الإيجار | ٤٣,٤٠٠ |
 | رسوم الخدمة | ١,٧٣٦ |
-| الحماية | ٦,٥١٠ |
 | نصيب المستأجر من فحص الرجوع | ٦٩٠ |
-| المطلوب وقت الدفع | ٥٢,٣٣٦ |
+| المطلوب وقت الدفع | ٤٥,٨٢٦ |
 | التأمين | ٦,٢٠٠ |
-| إجمالي اللي دفعه المستأجر | ٥٨,٥٣٦ |
+| إجمالي اللي دفعه المستأجر | ٥٢,٠٢٦ |
 | تكلفة الإصلاح في المطالبة | ١٢,٠٠٠ |
-| مسؤولية المستأجر مع خطة الحماية | ١,٢٠٠ |
-| التأمين اللي يرجع للمستأجر | ٥,٠٠٠ |
-| اللي المالك يستلمه | ٤٦,٤٢٧٫٢٠ |
-| دخل المنصة من التأجير | ٥,٩٠٨٫٨٠ |
+| المخصوم من التأمين | ٦,٢٠٠ |
+| التأمين اللي يرجع للمستأجر | ٠ |
+| اللي المالك يستلمه | ٤٥,٤٣٨ |
+| دخل المنصة من التأجير | ٥,٣٨٨ |
 | مستحقات شركة الفحص قبل الحجز | ٣,٢٠٠ |
 | المبلغ المحجوز من الكشف | ١٦٠ |
 | الصافي اللي يتدفع | ٣,٠٤٠ |
 
-دخل المنصة من التأجير بيشمل ١,٧٣٦ رسوم خدمة و٣,٩٩٢٫٨٠ عمولة و١٨٠ هامش فحص. فحص الشهادة بيضيف ٣٠٠ جنيه للمنصة.
+دخل المنصة من التأجير بيشمل ١,٧٣٦ رسوم خدمة و٣,٤٧٢ عمولة و١٨٠ زيادة فحص الإرجاع. فحص الشهادة بيضيف ٣٠٠ جنيه للمنصة.
 
 ### المواعيد المهمة
 

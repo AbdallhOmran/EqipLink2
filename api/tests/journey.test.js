@@ -31,7 +31,7 @@ test('full demo rental journey returns the golden amounts', async () => {
     await call(`/inspection/jobs/${created.job.id}/submit`,{token:inspector,method:'POST',body:{photos:['Front','Rear','Left','Right'],items:checklist,meterReading:400,notes:'Passed.'}});
     await call(`/inspection/jobs/${created.job.id}/approve`,{token:inspectionAdmin,method:'POST',body:{}});
     const day=(offset)=>new Date(Date.now()+offset*86400000).toISOString().slice(0,10);
-    const requested=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:created.equipment.id,startDate:day(3),endDate:day(16),dailyRate:300000,protectionPlan:true}});
+    const requested=await call('/rentals',{token:renter,method:'POST',body:{equipmentId:created.equipment.id,startDate:day(3),endDate:day(16),dailyRate:300000}});
     const rentalId=requested.rental.id;
     const unauthorized=await fetch(`${base}/rentals/${rentalId}/actions`,{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${otherCompany}`},body:JSON.stringify({action:'accept'})});
     assert.equal(unauthorized.status,400); assert.equal((await unauthorized.json()).error,'This action is not available now.');
@@ -50,10 +50,10 @@ test('full demo rental journey returns the golden amounts', async () => {
     await act(rentalId,owner,'raise_claim',{repairCost:1200000,reason:'New hydraulic damage.'});
     const result=(await act(rentalId,renter,'accept_claim')).rental;
     assert.equal(result.status,'completed'); assert.equal(result.quote.rent,4340000);
-    assert.equal(result.quote.serviceFee,173600); assert.equal(result.quote.protectionFee,651000);
-    assert.equal(result.quote.dueNow,5233600); assert.equal(result.quote.deposit,620000);
-    assert.equal(result.deduction,120000); assert.equal(result.depositRefund,500000);
-    assert.equal(result.ownerPayout,4642720); assert.equal(result.platformRevenue,590880);
+    assert.equal(result.quote.serviceFee,173600); assert.equal(result.quote.protectionFee,undefined);
+    assert.equal(result.quote.dueNow,4582600); assert.equal(result.quote.deposit,620000);
+    assert.equal(result.deduction,620000); assert.equal(result.depositRefund,0);
+    assert.equal(result.ownerPayout,4543800); assert.equal(result.platformRevenue,538800);
     const generated=await call('/admin/statements/generate',{token:admin,method:'POST',body:{}});
     assert.equal(generated.statement.gross,320000); assert.equal(generated.statement.holdback,16000); assert.equal(generated.statement.net,304000);
     const paid=await call(`/admin/statements/${generated.statement.id}/pay`,{token:admin,method:'POST',body:{}});
@@ -61,7 +61,7 @@ test('full demo rental journey returns the golden amounts', async () => {
     async function cancelCase(equipmentId,hoursUntilStart,cancellingSide){
       const start=new Date(Date.now()+hoursUntilStart*3600000).toISOString();
       const end=new Date(new Date(start).getTime()+3600000).toISOString();
-      const createdRental=await call('/rentals',{token:renter,method:'POST',body:{equipmentId,startDate:start,endDate:end,protectionPlan:true}});
+      const createdRental=await call('/rentals',{token:renter,method:'POST',body:{equipmentId,startDate:start,endDate:end}});
       const id=createdRental.rental.id;
       await act(id,owner,'accept'); await act(id,owner,'confirm_agreement'); await act(id,renter,'confirm_agreement');
       await act(id,renter,'pay'); const result=(await act(id,cancellingSide==='owner'?owner:renter,'cancel')).rental;
@@ -70,7 +70,7 @@ test('full demo rental journey returns the golden amounts', async () => {
     const sevenDayCancel=await cancelCase('eq-forklift',200,'renter');
     assert.equal(sevenDayCancel.refund,sevenDayCancel.quote.totalPaidByRenter-sevenDayCancel.quote.serviceFee);
     const middleCancel=await cancelCase('eq-generator',72,'renter');
-    assert.equal(middleCancel.refund,middleCancel.quote.deposit+middleCancel.quote.renterInspectionShare+Math.round(middleCancel.quote.rent/2)+Math.round(middleCancel.quote.protectionFee/2));
+    assert.equal(middleCancel.refund,middleCancel.quote.deposit+middleCancel.quote.renterInspectionShare+Math.round(middleCancel.quote.rent/2));
     const shortCancel=await cancelCase('eq-harvester',36,'renter');
     assert.equal(shortCancel.refund,shortCancel.quote.deposit+shortCancel.quote.renterInspectionShare);
     const ownerCancel=await cancelCase('eq-compressor',36,'owner');

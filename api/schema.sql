@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS agreements (
 );
 CREATE TABLE IF NOT EXISTS payments (
   id TEXT PRIMARY KEY, rental_id TEXT REFERENCES rentals(id), equipment_id TEXT REFERENCES equipment(id),
-  payer_company_id TEXT NOT NULL REFERENCES companies(id), kind TEXT NOT NULL CHECK (kind IN ('rental','certification')),
+  payer_company_id TEXT NOT NULL REFERENCES companies(id), kind TEXT NOT NULL CHECK (kind IN ('rental','certification','wallet_topup')),
   amount BIGINT NOT NULL, method TEXT NOT NULL, status TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE TABLE IF NOT EXISTS handovers (

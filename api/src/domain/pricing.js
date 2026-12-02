@@ -22,15 +22,14 @@ export function calculateRentalPrice({dailyRate,days,pricingUnit='day',monthlyDi
 }
 
 // Builds the locked quote shown before the renter pays.
-export function calculateQuote({ dailyRate, days, rentAmount, pricingUnit='day', pricingUnits=days, unitRate=dailyRate, listedUnitRate=dailyRate, discountAmount=0, protectionPlan = true, returnPrice = config.returnPricePiasters }) {
+export function calculateQuote({ dailyRate, days, rentAmount, pricingUnit='day', pricingUnits=days, unitRate=dailyRate, listedUnitRate=dailyRate, discountAmount=0, returnPrice = config.returnPricePiasters }) {
   const rent = Number.isSafeInteger(rentAmount)&&rentAmount>=0?rentAmount:dailyRate*days;
   const serviceFee = bps(rent, config.renterServiceFeeBps);
-  const protectionFee = protectionPlan ? bps(rent, config.protectionFeeBps) : 0;
   const returnInspectionTotal = bps(returnPrice, config.inspectionMarginBps) + returnPrice;
   const renterInspectionShare = Math.floor(returnInspectionTotal / 2);
   const ownerInspectionShare = returnInspectionTotal - renterInspectionShare;
-  const dueNow = rent + serviceFee + protectionFee + renterInspectionShare;
+  const dueNow = rent + serviceFee + renterInspectionShare;
   const deposit = dailyRate * config.depositDays;
-  const ownerCommission = bps(rent + protectionFee, config.ownerCommissionBps);
-  return { rent, serviceFee, protectionFee, returnInspectionTotal, renterInspectionShare, ownerInspectionShare, dueNow, deposit, totalPaidByRenter: dueNow + deposit, ownerCommission, platformMarginOnInspection: returnInspectionTotal - returnPrice, pricingUnit, pricingUnits, unitRate, listedUnitRate, discountAmount };
+  const ownerCommission = bps(rent, config.ownerCommissionBps);
+  return { rent, serviceFee, returnInspectionTotal, renterInspectionShare, ownerInspectionShare, dueNow, deposit, totalPaidByRenter: dueNow + deposit, ownerCommission, platformMarginOnInspection: returnInspectionTotal - returnPrice, pricingUnit, pricingUnits, unitRate, listedUnitRate, discountAmount };
 }
