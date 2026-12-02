@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: equiplink-preview-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: api
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: APP_STATE_ID
+        value: equiplink-preview
+      - key: PAYMENT_PROVIDER
+        value: mock
+      - key: PGSSL
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: equiplink-preview-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: WEB_ORIGIN
+        value: https://equiplink-preview-web.onrender.com
+      - key: APP_PUBLIC_URL
+        value: https://equip-link.abdallhomran.dev
+      - key: WEB_ORIGINS
+        value: https://equip-link.abdallhomran.dev
+
+  - type: web
+    name: equiplink-preview-web
+    runtime: static
+    plan: free
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    domains:
+      - equip-link.abdallhomran.dev
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: equiplink-preview-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: equiplink-preview-db
+    databaseName: equiplink_preview
+    user: equiplink_preview
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "18"
