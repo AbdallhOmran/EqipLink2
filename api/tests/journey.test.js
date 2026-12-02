@@ -2,7 +2,7 @@
 // It checks inspection, agreement, mock payment, damage claim, and statement totals.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { config } from '../src/config.js';
 
 test('full demo rental journey returns the golden amounts', async () => {

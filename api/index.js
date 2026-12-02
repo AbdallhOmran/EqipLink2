@@ -1,4 +1,4 @@
-import { createApp } from './src/app.js';
+import { createApp } from './src/createApp.js';
 import { initializeDatabase, updateCurrentState } from './src/db/stateStore.js';
 import { sweepDemo } from './src/services/settlementService.js';
 

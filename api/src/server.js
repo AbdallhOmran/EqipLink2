@@ -1,6 +1,6 @@
 // Starts the EquipLink API after validating environment-specific requirements.
 import 'dotenv/config';
-import { createApp } from './app.js';
+import { createApp } from './createApp.js';
 import { sweepDemo } from './services/settlementService.js';
 import cron from 'node-cron';
 import { initializeDatabase, updateCurrentState } from './db/stateStore.js';
