@@ -2,7 +2,7 @@
 // A legacy JSON snapshot is read once during migration and retained as a backup.
 import { readFile } from 'node:fs/promises';
 import { randomInt } from 'node:crypto';
-import { createStore, store } from '../data/store.js';
+import { createStore, store } from '../models/store.js';
 import { pool, query } from './pool.js';
 import { config } from '../config.js';
 

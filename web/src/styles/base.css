@@ -9,35 +9,3 @@
 :root[dir="rtl"] body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
 :root[dir="rtl"] .textLink b,:root[dir="rtl"] .button span{padding-inline-start:12px;padding-left:0}
 
-.dateHelp{display:block;color:var(--soft);font-size:11px;font-weight:400;margin:4px 0}
-.datePickerField{display:flex;align-items:center;gap:8px;position:relative}.datePickerField>input[type=text]{flex:1;min-width:0;width:100%;letter-spacing:.04em}.datePickerButton{min-width:44px;height:42px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);font-size:18px}.datePickerNative{position:absolute!important;inset:auto 52px 0 auto!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;border:0!important;opacity:.01!important;pointer-events:none!important}
-.rentalAgreement{margin:20px 0;padding:22px;border:1px solid var(--border);border-radius:18px;background:var(--surface)}
-.agreementTop,.agreementFooter{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-.agreementTop h3{font-size:22px;margin:9px 0 5px}.agreementTop p,.agreementFooter p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-.agreementPreview{margin:17px 0;padding:12px 14px;border:1px solid #d9a72f55;border-radius:10px;color:var(--muted);background:#d9a72f0c;font-size:12px;line-height:1.7}
-.agreementParties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
-.agreementParties article,.agreementFacts>div{display:flex;flex-direction:column;gap:7px;padding:13px;border:1px solid var(--border);border-radius:12px;min-width:0}
-.agreementParties h4,.agreementMoney h4,.agreementTerms h4,.agreementInspection h4{font-size:14px;margin:0 0 6px}
-.agreementParties article>b{font-size:14px}.agreementParties article>span,.agreementFacts span,.agreementInspection span{color:var(--muted);font-size:11px;overflow-wrap:anywhere}
-.agreementFacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.agreementFacts b{font-size:12px;overflow-wrap:anywhere}
-.agreementMoney,.agreementTerms,.agreementInspection{margin-top:18px;padding-top:16px;border-top:1px solid var(--border)}
-.agreementMoney>span,.agreementMoney>strong{display:flex;justify-content:space-between;gap:16px;padding:7px 0;color:var(--muted);font-size:12px}
-.agreementMoney>span b,.agreementMoney>strong b{color:var(--text);white-space:nowrap}.agreementMoney>strong{border-top:1px dashed var(--border);color:var(--text)}.agreementMoney .depositLine{color:var(--cyan)}
-.agreementTerms ol{margin:8px 0 0;padding-inline-start:22px;color:var(--muted);font-size:12px;line-height:1.8}.agreementTerms li{padding-inline-start:3px;margin:5px 0}
-.agreementInspection{display:flex;flex-direction:column;gap:8px}.agreementFooter{align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}.agreementFooter p{max-width:700px}
-.agreementPhotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:5px}.agreementPhotos figure{margin:0;break-inside:avoid}.agreementPhotos img{display:block;width:100%;height:82px;object-fit:cover;border-radius:7px;border:1px solid var(--border)}.agreementPhotos figcaption{font-size:9px;color:var(--muted);margin-top:3px}
-@media(max-width:700px){.agreementParties{grid-template-columns:1fr}.agreementFacts{grid-template-columns:repeat(2,minmax(0,1fr))}.agreementTop,.agreementFooter{flex-direction:column;align-items:stretch}}
-@media print{
-  @page{size:auto;margin:14mm}
-  body{background:#fff!important;color:#111!important}
-  body *{visibility:hidden!important}
-  .printRentalContract,.printRentalContract *{visibility:visible!important}
-  .printRentalContract{position:absolute!important;inset:0 auto auto 0!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#111!important;font:10pt/1.45 Arial,sans-serif!important;box-shadow:none!important}
-  .printRentalContract .eyebrow,.printRentalContract p,.printRentalContract span,.printRentalContract li,.printRentalContract b,.printRentalContract h3,.printRentalContract h4{color:#111!important}
-  .printRentalContract .agreementParties article,.printRentalContract .agreementFacts>div{border-color:#bbb!important;break-inside:avoid}
-  .printRentalContract .agreementPreview{background:#fff!important;border-color:#aaa!important}
-  .printRentalContract .agreementPhotos img{height:25mm;object-fit:contain;border-color:#aaa!important}
-  .printRentalContract .noPrint{display:none!important}
-  .printRentalContract .agreementTop,.printRentalContract .agreementParties,.printRentalContract .agreementFacts,.printRentalContract .agreementMoney,.printRentalContract .agreementTerms,.printRentalContract .agreementInspection,.printRentalContract .agreementFooter{break-inside:avoid}
-}

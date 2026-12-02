@@ -2,7 +2,7 @@
 // Run it from the api folder after DATABASE_URL is set in .env.
 import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
-import { createStore } from './src/data/store.js';
+import { createStore } from './src/models/store.js';
 import { pool, query } from './src/db/pool.js';
 
 if(process.env.NODE_ENV==='production')throw new Error('The demo reset script cannot run in production.');
