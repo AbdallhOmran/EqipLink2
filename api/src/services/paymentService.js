@@ -1,7 +1,7 @@
 import { createPaymobCheckout, paymobIsConfigured, paymobMode } from './paymob.js';
 
 export function mockPaymentsEnabled() {
-  return process.env.NODE_ENV !== 'production' && process.env.PAYMENT_PROVIDER === 'mock';
+  return (process.env.NODE_ENV !== 'production' || process.env.APP_ENV === 'preview') && process.env.PAYMENT_PROVIDER === 'mock';
 }
 
 export function checkoutMode() {

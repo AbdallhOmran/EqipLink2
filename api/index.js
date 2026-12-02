@@ -1,0 +1,21 @@
+import { createApp } from './src/app.js';
+import { initializeDatabase, updateCurrentState } from './src/db/stateStore.js';
+import { sweepDemo } from './src/services/settlementService.js';
+
+let databaseReady;
+
+async function prepareRequest() {
+  if (!process.env.DATABASE_URL) throw new Error('The preview database is not configured.');
+  if (!databaseReady) {
+    databaseReady = initializeDatabase().catch(error => {
+      databaseReady = undefined;
+      throw error;
+    });
+  }
+  await databaseReady;
+  await updateCurrentState(() => sweepDemo());
+}
+
+const app = createApp({ beforeRequest: prepareRequest });
+
+export default app;

@@ -35,8 +35,9 @@ import { ensureWalletAccount, getAccountBalance, postLedger, withCompanyAccounts
 import { cairoDate, earlyReturnRefundCap, renterRefundDue, beginRentalReturn, findRental, ensureReturnCode, rentalView, quoteRental } from './services/rentalService.js';
 import { walletIdForUser } from './services/walletService.js';
 import { sweepDemo, approvedDamageAmount, returnInspectionFailed, finishRental, reconcileCompletedDamagedEquipment, cancelPaidRental } from './services/settlementService.js';
-export function createApp() {
+export function createApp({ beforeRequest } = {}) {
   const app = express(); app.disable('x-powered-by'); app.use((request, response, next) => { response.setHeader('X-Content-Type-Options', 'nosniff'); response.setHeader('X-Frame-Options', 'DENY'); response.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin'); response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()'); next(); }); const allowedWebOrigins=[process.env.WEB_ORIGIN||'http://localhost:5173',...(process.env.WEB_ORIGINS||'').split(',')].map(origin=>origin.trim()).filter(Boolean); app.use(cors({ origin: allowedWebOrigins })); app.use(express.json({ limit: '64kb' }));
+  if (beforeRequest) app.use((request, response, next) => { Promise.resolve().then(() => beforeRequest(request)).then(() => next()).catch(error => { console.error('Request initialization failed:', error.message); if (!response.headersSent) response.status(503).json({ error: 'The service is starting or its database is unavailable. Please try again.' }); }); });
   const uploadDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../uploads');
   const imageExtensions = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/heic': 'heic' };
   const photoUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: config.maxUploadBytes }, fileFilter: (req, file, done) => imageExtensions[file.mimetype] ? done(null, true) : done(new Error('Choose a valid image to upload.')) });

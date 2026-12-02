@@ -12,7 +12,7 @@ export function mailIsConfigured(){
 
 export async function sendTransactionalEmail({to,subject,html}){
   if(!mailIsConfigured()){
-    if(process.env.NODE_ENV==='production')throw new Error('Transactional email is not configured.');
+    if(process.env.NODE_ENV==='production'&&process.env.APP_ENV!=='preview')throw new Error('Transactional email is not configured.');
     return false;
   }
   if(emailProvider()==='gmail'){

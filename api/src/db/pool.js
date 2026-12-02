@@ -11,7 +11,7 @@ const ssl=process.env.PGSSL==='true'
     ?{ca:readFileSync(resolve(certificatePath),'utf8'),rejectUnauthorized:true}
     :true
   :undefined;
-export const pool=databaseUrl?new Pool({connectionString:databaseUrl,ssl}):null;
+export const pool=databaseUrl?new Pool({connectionString:databaseUrl,ssl,max:Number(process.env.PG_POOL_MAX)||(process.env.VERCEL==='1'?1:10),idleTimeoutMillis:10000,connectionTimeoutMillis:10000}):null;
 
 // Keeps database access in one small helper and gives a clear setup error.
 export async function query(sql,parameters=[]){

@@ -11,7 +11,7 @@ export const config={
   dayMs,
   bcryptRounds:10,
   loginTokenHours:12,
-  maxUploadBytes:10*1024*1024,
+  maxUploadBytes:Number(process.env.MAX_UPLOAD_BYTES)||10*1024*1024,
   handoverCodeMinimum:100000,
   handoverCodeRange:900000,
   defaultScheduleOffsetMs:dayMs,

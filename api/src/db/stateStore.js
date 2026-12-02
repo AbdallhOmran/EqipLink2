@@ -87,8 +87,30 @@ export function attachStatePersistence(app){
   if(!pool)return;
   app.use('/api',(request,response,next)=>{
     if(request.method==='GET'||request.path==='/uploads'){
-      const pending=requestQueue;
-      pending.then(()=>next()).catch(error=>{console.error('Read queue failed:',error.message);response.status(503).json({error:'The database could not complete this request. Please try again.'});});
+      const previous=requestQueue;let unlock;requestQueue=new Promise(resolve=>{unlock=resolve;});
+      let released=false;const release=()=>{if(released)return;released=true;unlock();};
+      response.once('finish',release);response.once('close',release);
+      previous.then(async()=>{
+        let client;
+        try{
+          if(request.path!=='/uploads'){
+            client=await pool.connect();
+            await client.query('BEGIN');
+            await client.query('SET CONSTRAINTS ALL DEFERRED');
+            await client.query('SELECT pg_advisory_xact_lock(hashtext($1))',[stateId]);
+            await loadNormalized(client);
+            await client.query('COMMIT');
+            client.release();client=null;
+          }
+          next();
+        }catch(error){
+          if(client)await client.query('ROLLBACK').catch(()=>{});
+          if(client)client.release();
+          release();
+          console.error('Read request failed:',error.message);
+          if(!response.headersSent)response.status(503).json({error:'The database could not complete this request. Please try again.'});
+        }
+      }).catch(error=>{release();console.error('Read queue failed:',error.message);if(!response.headersSent)response.status(503).json({error:'The database could not complete this request. Please try again.'});});
       return;
     }
     const previous=requestQueue;
