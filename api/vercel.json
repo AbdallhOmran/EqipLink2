@@ -1,8 +1,9 @@
+
 {
   "functions": {
     "index.js": {
       "maxDuration": 60,
-      "includeFiles": "schema.sql"
+      "includeFiles": "{schema.sql,supabase-ca.crt}"
     }
   }
 }

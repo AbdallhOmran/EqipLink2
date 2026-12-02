@@ -2,7 +2,7 @@
 // These calls use the same Express routes as the local browser demo.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 import { config } from '../src/config.js';
 
 test('demo timers and inspection rework update the expected states',async()=>{

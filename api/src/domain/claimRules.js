@@ -1,3 +1,5 @@
+import { config } from '../config.js';
+import { bps } from './pricing.js';
 // Claim calculations keep repair responsibility separate from the rental flow.
 // Values are integer piasters and caps are centralized in config.js.
 // One platform liability rule applies to every rental; there is no paid plan.

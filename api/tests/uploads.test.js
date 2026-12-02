@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createApp } from '../src/app.js';
+import { createApp } from '../src/createApp.js';
 
 // Starts a fresh API for an end-to-end account and upload check.
 test('admin creates an inspection partner, inspector, and photo upload', async () => {
