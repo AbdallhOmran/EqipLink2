@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { amount, rentalUnitDays, listedUnitRate, rentalUnitLabel, rentalUnitCount, dayString, dateInputString, addInputDays, displayDate, roleName, icon } from '../lib/helpers.js';
 import { Empty } from '../components/EmptyState.jsx';
 import { Panel } from '../components/Panel.jsx';
@@ -89,13 +89,12 @@ export function SettlementSummary({rental,user,platform,api,run}){
   const refundStatus=rental.refundStatus==='refunded'?'Refund recorded':rental.refundStatus==='awaiting_refund_provider'?'Awaiting refund':rental.refundStatus;
   return <div className="settlementBox"><b>Settlement summary</b>
     {claimAmount>0&&<span>Approved damage amount {amount(claimAmount)}</span>}
-    {rental.ownerPayout>0&&<><span>Owner rental share {amount(rentalShare)}</span>{damageFromDeposit>0&&<span>Damage taken from deposit {amount(damageFromDeposit)}</span>}<span>Total owner payout {amount(rental.ownerPayout)} · {rental.payoutStatus==='simulated_paid'?'Payout recorded':rental.payoutStatus==='awaiting_payout_provider'?'Awaiting payout':rental.payoutStatus}</span></>}
+    {rental.ownerPayout>0&&<><span>Owner rental share {amount(rentalShare)}</span>{damageFromDeposit>0&&<span>Damage taken from deposit {amount(damageFromDeposit)}</span>}<span>Net added to owner wallet {amount(rental.ownerPayout)} · {rental.payoutStatus==='credited_to_wallet'?'Credited to owner wallet':rental.payoutStatus==='simulated_paid'?'Payout recorded':rental.payoutStatus==='awaiting_payout_provider'?'Awaiting payout':rental.payoutStatus}</span></>}
     {rental.platformRevenue>0&&<span>Platform revenue {amount(rental.platformRevenue)}</span>}
     {earlyRefund>0&&<span>Agreed early return rent refund {amount(earlyRefund)} · {refundStatus}</span>}
     {depositRefund>0&&<span>Deposit returned {amount(depositRefund)} · {refundStatus}</span>}
     {rental.shortfall>0&&<span>Damage beyond deposit {amount(rental.shortfall)}</span>}
     {canRecalculate&&<button className="secondaryButton" onClick={()=>run(()=>api(`/admin/rentals/${rental.id}/recalculate-settlement`,{method:'POST',body:'{}'}),'Settlement updated from the approved repair amount.')}>Update settlement from the approved repair amount ↗</button>}
-    {user.role==='admin'&&mock&&rental.payoutStatus==='awaiting_payout_provider'&&<button className="button" onClick={()=>run(()=>api(`/admin/rentals/${rental.id}/payout`,{method:'POST',body:'{}'}),'Owner payout recorded.')}>Record owner payout ↗</button>}
     {user.role==='admin'&&rental.refundStatus==='awaiting_refund_provider'&&<button className="secondaryButton" onClick={()=>{const confirmation=mock?'Record this refund?':`Send the ${amount(refundDue)} refund through Paymob?`;if(window.confirm(confirmation))run(()=>api(`/admin/rentals/${rental.id}/refund`,{method:'POST',body:'{}'}),mock?'Refund recorded.':'Refund request sent to Paymob.');}}>{mock?'Record refund':'Process customer refund'} ↗</button>}
     {rental.refundStatus==='refund_review_required'&&<span>Refund needs review before retrying.</span>}
   </div>;

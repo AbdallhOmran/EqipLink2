@@ -1,6 +1,6 @@
 // HTTP handlers for the settlement feature.
 export function createSettlementController(context) {
-  const { store, refundPaymobTransaction, ownerPaidOut, customerRefundPaid, customerRefundToWallet, fail, mockPaymentsEnabled, renterRefundDue, postLedger, withCompanyAccounts, rentalView, approvedDamageAmount, finishRental, getAccountBalance, ensureWalletAccount } = context;
+  const { store, refundPaymobTransaction, customerRefundPaid, customerRefundToWallet, fail, mockPaymentsEnabled, renterRefundDue, postLedger, withCompanyAccounts, rentalView, approvedDamageAmount, finishRental, getAccountBalance, ensureWalletAccount } = context;
   return {
     postAdminRentalsByIdRefund: async(req,res)=>{
     const rental=store.rentals.find(item=>item.id===req.params.id);
@@ -38,20 +38,7 @@ export function createSettlementController(context) {
       fail(res,502,'The refund outcome could not be confirmed. Check your Paymob dashboard before trying again.');
     }
   },
-    postAdminRentalsByIdPayout: (req,res)=>{
-    const rental=store.rentals.find(item=>item.id===req.params.id);
-    if(!rental||!['completed','cancelled'].includes(rental.status))return fail(res,404,'Closed rental not found.');
-    if(rental.payoutStatus==='simulated_paid')return fail(res,409,'The owner payout was already recorded.');
-    if(rental.payoutStatus!=='awaiting_payout_provider'||!Number.isSafeInteger(rental.ownerPayout)||rental.ownerPayout<=0)return fail(res,409,'This rental has no owner payout waiting to be recorded.');
-    if(!mockPaymentsEnabled())return fail(res,503,'Owner payouts are not connected. No transfer was made.');
-    const payment=store.payments.find(item=>item.rentalId===rental.id&&item.kind==='rental'&&item.status==='paid'&&['test_simulator','wallet'].includes(item.method));
-    if(!payment)return fail(res,409,'A completed test payment is required before recording settlement.');
-    const ownerAccount=`WALLET:${rental.ownerCompanyId}`;
-    if(getAccountBalance(ownerAccount)<rental.ownerPayout)return fail(res,409,'The owner wallet balance is not enough for this payout.');
-    postLedger('simulated_owner_payout',withCompanyAccounts(ownerPaidOut(rental.ownerPayout),rental.ownerCompanyId),{rentalId:rental.id,paymentId:payment.id});
-    rental.payoutStatus='simulated_paid';rental.payoutMode='simulated';rental.payoutProcessedAt=Date.now()+store.offsetMs;
-    res.json({rental:rentalView(rental,req.user),payout:{status:rental.payoutStatus,recorded:true}});
-  },
+    postAdminRentalsByIdPayout: (req,res)=>fail(res,409,'Rental earnings are credited to the owner EquipLink wallet. The owner can request a bank or PayPal withdrawal from Wallet.'),
     postAdminRentalsByIdRecalculateSettlement: (req,res)=>{
     const rental=store.rentals.find(item=>item.id===req.params.id);
     if(!rental||!['completed','cancelled'].includes(rental.status))return fail(res,404,'Closed rental not found.');

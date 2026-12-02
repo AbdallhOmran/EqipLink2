@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { amount, rentalUnitDays, listedUnitRate, rentalUnitLabel, rentalUnitCount, dayString, dateInputString, addInputDays, displayDate, roleName, icon } from '../lib/helpers.js';
 import { Empty } from '../components/EmptyState.jsx';
 import { Status } from '../components/StatusBadge.jsx';
+import { BookingDialog } from './RentalPages.jsx';
 
 export function Marketplace({data,api,run,platform,user,language,onViewRequest,onDetails}){
   const [selected,setSelected]=useState(null);

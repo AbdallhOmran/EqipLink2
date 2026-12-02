@@ -25,8 +25,6 @@ import { LoginScreen } from './pages/LoginPage.jsx';
 
 
 
-const ADMIN_PERMISSION_OPTIONS=[['dashboard','Platform overview'],['companies','Review companies'],['inspections','Inspection operations'],['rentals','Rental management'],['claims','Claims review'],['finance','Statements and ledger']];
-
 export default function App(){
   const [session,setSession]=useState(()=>{try{return JSON.parse(localStorage.getItem('equiplink-session'));}catch{return null;}});
   const [language,setLanguage]=usePersistentState('equiplink-language','en');

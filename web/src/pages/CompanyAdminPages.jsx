@@ -3,6 +3,15 @@ import { amount, rentalUnitDays, listedUnitRate, rentalUnitLabel, rentalUnitCoun
 import { Empty } from '../components/EmptyState.jsx';
 import { Status } from '../components/StatusBadge.jsx';
 
+const ADMIN_PERMISSION_OPTIONS = [
+  ['dashboard', 'Platform overview'],
+  ['companies', 'Review companies'],
+  ['inspections', 'Inspection operations'],
+  ['rentals', 'Rental management'],
+  ['claims', 'Claims review'],
+  ['finance', 'Statements and ledger']
+];
+
 export function CompaniesPage({data,api,run}){
   const [reason,setReason]=useState('Please update the company details and apply again.');
   const companies=data.companies||[];
